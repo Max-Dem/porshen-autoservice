@@ -904,6 +904,9 @@
     }
 
     .site-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
       padding-block: var(--space-3);
       border-bottom: 1px solid var(--line);
     }
@@ -911,9 +914,31 @@
     .site-nav .btn {
       margin-top: var(--space-4);
     }
+
+    .site-footer ul a,
+    .contact-info dd a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .topbar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 
   @media (max-width: 640px) {
+    .topbar-inner {
+      flex-wrap: nowrap;
+      gap: var(--space-3);
+    }
+
+    .topbar-inner > span:first-child {
+      display: none;
+    }
+
     .hero-facts {
       grid-template-columns: 1fr;
     }
@@ -926,7 +951,8 @@
     }
 
     .price-row {
-      grid-template-columns: 48px minmax(0, 1fr);
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      row-gap: var(--space-1);
     }
 
     .price-thumb {
@@ -934,13 +960,14 @@
       height: 48px;
     }
 
-    .price-time,
-    .price-cost {
+    .price-time {
       grid-column: 2;
+      grid-row: 2;
     }
 
-    .price-row {
-      row-gap: var(--space-1);
+    .price-cost {
+      grid-column: 3;
+      grid-row: 2;
     }
 
     .steps,
@@ -1265,7 +1292,7 @@
 
   .symptom .btn {
     margin: var(--space-2) var(--space-4) var(--space-4);
-    min-height: 42px;
+    min-height: 44px;
     font-size: 0.85rem;
   }
 
