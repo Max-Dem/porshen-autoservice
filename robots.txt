@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://max-dem.github.io/porshen-autoservice/sitemap.xml
